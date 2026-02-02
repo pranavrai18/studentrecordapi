@@ -28,7 +28,7 @@ const writeStudents = (students, callback) => {
 
   writeStream.write(JSON.stringify(students, null, 2));
   writeStream.end();
-
+  
   writeStream.on("finish", () => callback(null));
   writeStream.on("error", err => callback(err));
 };
@@ -42,9 +42,7 @@ app.post("/students", (req, res) => {
     if (students.find(s => s.id === id)) {
       return res.status(400).json({ message: "Student already exists" });
     }
-
     students.push({ id, name, email, course });
-
     writeStudents(students, () => {
       res.status(201).json({ message: "Student added successfully" });
     });
@@ -59,7 +57,7 @@ app.get("/students", (req, res) => {
 });
 app.get("/students/:id", (req, res) => {
   readStudents((err, students) => {
-    const student = students.find(s => s.id === req.params.id);
+    const student = students.find(s => s.id === Number(req.params.id));
 
     if (!student) {
       return res.status(404).json({ message: "Student not found" });
@@ -71,27 +69,31 @@ app.get("/students/:id", (req, res) => {
 
 app.put("/students/:id", (req, res) => {
   readStudents((err, students) => {
-    const index = students.findIndex(s => s.id === req.params.id);
+    const index = students.findIndex(s => s.id === Number(req.params.id));
 
     if (index === -1) {
       return res.status(404).json({ message: "Student not found" });
     }
-    students[index] = { ...students[index], ...req.body };
+    const { name, email, course } = req.body;
+
+    students[index] = {
+      id: Number(req.params.id),  
+      name,
+      email,
+      course
+    };
 
     writeStudents(students, () => {
-      res.json({ message: "Student updated successfully" });
+      res.json({ message: "Student updated" });
     });
   });
 });
 
+
 app.delete("/students/:id", (req, res) => {
   readStudents((err, students) => {
-    const filtered = students.filter(s => s.id !== req.params.id);
-
-    if (students.length === filtered.length) {
-      return res.status(404).json({ message: "Student not found" });
-    }
-
+    const filtered = students.filter(s => s.id !== Number(req.params.id));
+    
     writeStudents(filtered, () => {
       res.json({ message: "Student deleted successfully" });
     });

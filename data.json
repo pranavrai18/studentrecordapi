@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Pranav Rai",
+    "email": "raipranav2987@gmail.com",
+    "course": "B.Tech"
+  },
+  {
+    "id": 2,
+    "name": "Shivam Singh",
+    "email": "shivsingh@gmail.com",
+    "course": "BCA"
+  },
+  {
+    "id": 3,
+    "name": "Anand Nair",
+    "email": "nairanand@gmail.com",
+    "course": "MCA"
+  },
+  {
+    "id": 4,
+    "name": "Mihir Pal",
+    "email": "mihirpal@gmail.com",
+    "course": "BBA"
+  }
+]
